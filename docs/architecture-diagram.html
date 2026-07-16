@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Job Funnel Core architecture</title>
+<style>body{font:16px system-ui;background:#0f172a;color:#e2e8f0;max-width:900px;margin:4rem auto;padding:0 1rem}pre{background:#111827;border:1px solid #334155;border-radius:12px;padding:2rem;overflow:auto}code{color:#a5f3fc}.note{color:#cbd5e1}</style></head>
+<body><h1>Implemented architecture</h1><pre><code>callable SourceSpec.fetch
+        │ validated, bounded Job
+        ▼
+SQLite jobs ──atomic──▶ versioned outbox ──leased claim──▶ idempotent Sink
+        │                                                    │
+        └── fenced queue                           atomic CSV snapshot</code></pre>
+<p class="note">Natural-key deduplication is by source and external ID only. Queue/outbox transitions are worker-and-token fenced. Outbox delivery is at least once. No concrete adapters, scoring, drafts, approvals, or external actions are included.</p>
+</body></html>

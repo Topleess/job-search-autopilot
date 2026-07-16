@@ -1,0 +1,73 @@
+# Public-tree visibility allowlist. Broad source/docs paths are re-included;
+# this is hygiene, not a secret-control boundary. Review and scanning are required.
+*
+
+# Public repository metadata
+!.gitignore
+!README.md
+!LICENSE
+!SECURITY.md
+!CONTRIBUTING.md
+!pyproject.toml
+!uv.lock
+
+# Public implementation and tests (maintained elsewhere)
+!src/
+!src/**
+!tests/
+!tests/**
+
+# Sanitized configuration examples only
+!config/
+config/*
+!config/examples/
+!config/examples/**
+
+# Public documentation
+!docs/
+!docs/**
+
+# Secret-free CI definitions
+!.github/
+.github/*
+!.github/workflows/
+!.github/workflows/**
+
+# Explicit sensitive/runtime deny rules (documentation and defense in depth)
+.env
+.env.*
+!.env.example
+config/local.*
+config/private/
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db
+*.csv
+*.tsv
+*.log
+*.jsonl
+*.parquet
+*.xlsx
+*.ods
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.har
+*.session
+*.cookies
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+__pycache__/
+dist/
+build/
+coverage.xml
+htmlcov/

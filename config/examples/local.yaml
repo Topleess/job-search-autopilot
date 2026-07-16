@@ -1,0 +1,23 @@
+# Documentation-only constructor mapping. The package does NOT load YAML files.
+# Translate reviewed values explicitly into SourceSpec and RunBudget in your integration.
+version: 1
+implemented_api: constructor_reference_only
+
+run_budget:
+  max_records: 100
+  max_seconds: 300
+  max_sources: 10
+
+source_spec:
+  name: synthetic
+  enabled: false
+  max_attempts: 3
+  backoff_seconds: 1.0
+  max_records: 20
+  max_seconds: 30
+
+storage:
+  sqlite_path: .local-data/jobs.sqlite
+
+csv_sink:
+  path: .local-data/jobs.csv

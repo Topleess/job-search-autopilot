@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "job-funnel-core"
+version = "0.1.0"
+description = "Reusable, collection-only job funnel core"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Job Funnel contributors" }]
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "detect-secrets==1.5.0",
+  "pytest==9.1.1",
+  "ruff==0.15.21",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/job_funnel"]
